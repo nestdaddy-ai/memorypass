@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "memorypass"
-version = "0.1.0"
+version = "0.1.1"
 description = "Take your AI memory with you: import your ChatGPT, Claude and Gemini history, keep it on your machine, and let any MCP app (Claude, Cursor, Claude Code) know you from day one."
 readme = "README.md"
 license = "MIT"

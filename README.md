@@ -2,6 +2,10 @@
 
 **Take your AI memory with you.**
 
+[![CI](https://github.com/nestdaddy-ai/memorypass/actions/workflows/ci.yml/badge.svg)](https://github.com/nestdaddy-ai/memorypass/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/memorypass)](https://pypi.org/project/memorypass/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+![memorypass demo](docs/demo.gif)
+
 ChatGPT has known you for months. Then you open Claude, Cursor or a local model, and you start from zero again.
 
 memorypass imports your ChatGPT, Claude and Gemini history, keeps it **on your machine**, and lets any MCP app (Claude Desktop, Claude Code, Cursor and more) know who you are from the first message.
