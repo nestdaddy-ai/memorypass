@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memorypass"
+version = "0.1.0"
+description = "Take your AI memory with you: import your ChatGPT, Claude and Gemini history, keep it on your machine, and let any MCP app (Claude, Cursor, Claude Code) know you from day one."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NestDaddy", email = "hello@nestdaddy.com" }]
+keywords = ["mcp", "memory", "chatgpt", "claude", "gemini", "ai", "export", "portability", "local-first"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Environment :: Console",
+]
+dependencies = ["mcp>=1.2,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+memorypass = "memorypass.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nestdaddy-ai/memorypass"
+Issues = "https://github.com/nestdaddy-ai/memorypass/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memorypass"]
+
+[tool.ruff]
+line-length = 120
