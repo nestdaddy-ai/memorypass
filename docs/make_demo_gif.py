@@ -11,7 +11,7 @@ BOLD = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", 18)
 # (kind, text): "cmd" lines are typed, "out" lines appear at once, "note" is a dim comment.
 LINES = [
     ("cmd", "pipx install memorypass"),
-    ("out", "  installed package memorypass 0.1.0"),
+    ("out", "  installed package memorypass 0.1.1"),
     ("cmd", "memorypass import chatgpt-export.zip claude-export.zip"),
     ("out", "[OK] chatgpt-export.zip: chatgpt, 1 conversation, 3 messages"),
     ("out", "[OK] claude-export.zip: claude, 1 conversation, 2 messages"),
