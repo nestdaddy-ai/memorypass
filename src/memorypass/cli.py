@@ -7,6 +7,10 @@ import sys
 from . import __version__
 
 
+def _n(count: int, word: str) -> str:
+    return f"{count:,} {word}{'' if count == 1 else 's'}"
+
+
 def _cmd_import(args) -> int:
     from .parsers import detect_and_parse
     from .store import Store
@@ -21,7 +25,7 @@ def _cmd_import(args) -> int:
         c, m = st.add(convs)
         total_c += c
         total_m += m
-        print(f"[OK] {path}: {source}, {c} conversations, {m} messages")
+        print(f"[OK] {path}: {source}, {_n(c, 'conversation')}, {_n(m, 'message')}")
     print(f"Stored in {st.root}. Profile: {st.profile_path}")
     if total_c:
         print("Next: open profile.md and fill in a few lines about yourself, then run `memorypass install <app>`.")
@@ -46,7 +50,7 @@ def _cmd_stats(args) -> int:
     if not s:
         print("Nothing imported yet. Run: memorypass import <your-export.zip>")
     for source, v in s.items():
-        print(f"{source}: {v['conversations']} conversations, {v['messages']} messages")
+        print(f"{source}: {_n(v['conversations'], 'conversation')}, {_n(v['messages'], 'message')}")
     print(f"Data folder: {st.root}")
     return 0
 
