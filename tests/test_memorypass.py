@@ -4,7 +4,7 @@ import zipfile
 import pytest
 
 from memorypass.install import install
-from memorypass.parsers import detect_and_parse
+from memorypass.parsers import Conversation, Message, detect_and_parse
 from memorypass.store import Store
 
 CHATGPT = [{
@@ -100,6 +100,23 @@ def test_store_search_and_reimport_does_not_duplicate(tmp_path, store):
     conv = store.conversation(hits[0]["conversation_id"])
     assert len(conv["messages"]) == 3
     assert store.search("") == []
+
+
+def test_reimport_preserves_conversation_id_and_refreshes_search(store):
+    first = Conversation("chatgpt", "first", "Old title", messages=[Message("user", "papaya")])
+    other = Conversation("chatgpt", "other", "Another chat", messages=[Message("user", "pear")])
+    store.add([first, other])
+    first_id = store.search("papaya")[0]["conversation_id"]
+
+    updated = Conversation("chatgpt", "first", "New title", messages=[Message("user", "mango")])
+    assert store.add([updated]) == (1, 1)
+
+    hit = store.search("mango")[0]
+    assert hit["conversation_id"] == first_id
+    assert store.conversation(first_id)["title"] == "New title"
+    assert store.conversation(first_id)["messages"][0]["text"] == "mango"
+    assert not store.search("papaya")
+    assert store.search("pear")[0]["title"] == "Another chat"
 
 
 def test_remember_appends_once(store):
