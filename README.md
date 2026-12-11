@@ -21,6 +21,12 @@ $ memorypass install claude-desktop
 
 Then ask Claude: *"What do you know about me, and what was I planning for Kyoto last year?"*
 
+## Glama listing
+
+[![memorypass MCP server](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass/badges/score.svg)](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass)
+
+See the server's tools and quality score on its [Glama listing](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass).
+
 ## What it does
 
 - **Imports your exports.** ChatGPT and Claude (`conversations.json`), and Gemini from Google Takeout. Point it at the `.zip` or the unzipped folder; it works out which one it is.
