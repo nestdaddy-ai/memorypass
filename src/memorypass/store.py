@@ -79,13 +79,17 @@ class Store:
             for conv in conversations:
                 old = self.con.execute("SELECT id FROM conversations WHERE source=? AND source_id=?",
                                        (conv.source, conv.source_id)).fetchone()
+                summary = (conv.title, conv.created, len(conv.messages))
                 if old:
-                    self.con.execute("DELETE FROM messages WHERE conversation_id=?", (old["id"],))
-                    self.con.execute("DELETE FROM conversations WHERE id=?", (old["id"],))
-                cur = self.con.execute(
-                    "INSERT INTO conversations (source, source_id, title, created, n_messages) VALUES (?,?,?,?,?)",
-                    (conv.source, conv.source_id, conv.title, conv.created, len(conv.messages)))
-                cid = cur.lastrowid
+                    cid = old["id"]
+                    self.con.execute(
+                        "UPDATE conversations SET title=?, created=?, n_messages=? WHERE id=?", (*summary, cid))
+                    self.con.execute("DELETE FROM messages WHERE conversation_id=?", (cid,))
+                else:
+                    cur = self.con.execute(
+                        "INSERT INTO conversations (source, source_id, title, created, n_messages) VALUES (?,?,?,?,?)",
+                        (conv.source, conv.source_id, *summary))
+                    cid = cur.lastrowid
                 self.con.executemany(
                     "INSERT INTO messages (conversation_id, seq, role, text, at) VALUES (?,?,?,?,?)",
                     [(cid, i, m.role, m.text, m.at) for i, m in enumerate(conv.messages)])
