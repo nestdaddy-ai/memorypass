@@ -21,12 +21,6 @@ $ memorypass install claude-desktop
 
 Then ask Claude: *"What do you know about me, and what was I planning for Kyoto last year?"*
 
-## Glama listing
-
-[![memorypass MCP server](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass/badges/score.svg)](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass)
-
-See the server's tools and quality score on its [Glama listing](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass).
-
 ## What it does
 
 - **Imports your exports.** ChatGPT and Claude (`conversations.json`), and Gemini from Google Takeout. Point it at the `.zip` or the unzipped folder; it works out which one it is.
@@ -62,7 +56,7 @@ Your exports contain everything you ever typed to an AI. memorypass reads them l
 
 ## Want it on every device?
 
-memorypass is local and single-machine by design. If you want the same memory in ChatGPT on the web, on your phone and at work, [NestDaddy Memory](https://nestdaddy.com/memory) is the hosted version from the same team.
+memorypass is local and single-machine by design. If you want the same memory in ChatGPT on the web, on your phone and at work, [NestDaddy Memory](https://nestdaddy.com/memory) is the hosted version from the same team, free for 7 days with no card.
 
 ## Development
 
@@ -71,4 +65,8 @@ pip install -e ".[test]"
 pytest
 ```
 
-MIT licensed. Issues and pull requests welcome.
+New contributors are welcome: start with an issue labelled [good first issue](https://github.com/nestdaddy-ai/memorypass/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+[![memorypass MCP server](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass/badges/score.svg)](https://glama.ai/mcp/servers/nestdaddy-ai/memorypass)
+
+MIT licensed.
