@@ -54,9 +54,9 @@ Set `MEMORYPASS_HOME` to keep the data somewhere else.
 
 Your exports contain everything you ever typed to an AI. memorypass reads them locally, stores them locally, and has no network code. Your AI app only sees what it asks for through the tools above, and you can delete `~/.memorypass` at any time.
 
-## Want it on every device?
+## Want more than keyword search?
 
-memorypass is local and single-machine by design. If you want the same memory in ChatGPT on the web, on your phone and at work, [NestDaddy Memory](https://nestdaddy.com/memory) is the hosted version from the same team, free for 7 days with no card.
+memorypass is deliberately simple: one machine, keyword search, and you ask when you want something. [NestDaddy Memory](https://nestdaddy.com/memory) is the hosted product from the same team: it finds things by meaning, recalls them as you chat, and works across ChatGPT on the web, your phone and your other devices. 7 days free with no card, then $9.99 a month.
 
 ## Development
 
